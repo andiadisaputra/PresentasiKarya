@@ -120,7 +120,6 @@ $query = mysqli_query($conn, $sql);
 </head>
 <body>
 
-<!-- NAVBAR -->
 <nav class="navbar">
   <div class="nav-container">
     <div class="logo"><a href="#">pendaki.id</a></div>
@@ -132,9 +131,13 @@ $query = mysqli_query($conn, $sql);
       <li><a href="#">Tentang</a></li>
       <li><a href="#" class="login-btn">Login</a></li>
     </ul>
+    <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
   </div>
 </nav>
-
 <section class="gunung-page">
 <div class="container">
 
@@ -259,6 +262,12 @@ $search   = $_GET['search'] ?? '';
 </div>
 </section>
 <script>
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.nav-menu');
+
+hamburger.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+});
 const provinsiData = <?= json_encode($provinsiData); ?>;
 </script>
 <script>

@@ -379,6 +379,28 @@ p[style*="color:red"] {
         grid-column: 1 / -1;
     }
 }
+@media (max-width: 768px) {
+    .nav-menu {
+        position: absolute;
+        top: 70px;
+        right: -100%;
+        flex-direction: column;
+        background: white;
+        width: 200px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: 0.3s;
+        border-radius: 12px;
+    }
+
+    .nav-menu.active {
+        right: 5%;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
 
 @media (max-width: 600px) {
     .gunung-page {
