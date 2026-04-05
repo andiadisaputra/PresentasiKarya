@@ -18,16 +18,10 @@ function isFilterEmpty() {
 
 const form = document.querySelector(".filter-bar");
 
-/*
-  Ambil SEMUA input & select di filter
-*/
 const filters = document.querySelectorAll(
   ".filter-bar input, .filter-bar select"
 );
 
-/*
-  Setiap filter berubah → submit form otomatis
-*/
 filters.forEach(el => {
   el.addEventListener("change", () => {
     form.submit();
@@ -52,5 +46,4 @@ pulau.addEventListener("change", () => {
   });
 });
 
-// LOAD AWAL
 filterData();

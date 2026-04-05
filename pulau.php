@@ -1,7 +1,6 @@
 <?php
 include "api/db.php";
 
-/* ===== AMBIL DATA PULAU ===== */
 $sql = "
     SELECT 
         pulau.id,
@@ -32,7 +31,7 @@ while ($row = mysqli_fetch_assoc($query)) {
 </head>
 <body>
 
-<!-- NAVBAR -->
+
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo"><a href="index.php">pendaki.id</a></div>
@@ -50,16 +49,13 @@ while ($row = mysqli_fetch_assoc($query)) {
     </div>
 </nav>
 
-<!-- HALAMAN PULAU -->
 <div class="pulau-page">
 
-    <!-- MAP -->
     <div class="map-wrapper">
         <div id="map"></div>
         <div class="map-overlay-tag">Peta Kepulauan Indonesia</div>
     </div>
 
-    <!-- BOTTOM: chips -->
     <div class="pulau-bottom">
         <div class="pulau-bottom-header">
             <h3>Pilih Pulau</h3>
@@ -82,12 +78,11 @@ while ($row = mysqli_fetch_assoc($query)) {
 
 </div>
 
-<!-- LEAFLET JS -->
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 <script>
 const pulauData = <?= json_encode($data) ?>;
 
-/* ===== MAP ===== */
+
 const map = L.map('map', { zoomControl: false }).setView([-2.5, 118], 5);
 
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
@@ -97,7 +92,7 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
 
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-/* Custom icon */
+
 function makeIcon(active = false) {
     return L.divIcon({
         className: '',
@@ -153,7 +148,7 @@ function setActive(id) {
     });
 }
 
-/* Chip hover → pan map */
+
 document.querySelectorAll('.pulau-chip').forEach(chip => {
     chip.addEventListener('mouseenter', function () {
         const lat = this.dataset.lat;
@@ -167,7 +162,7 @@ document.querySelectorAll('.pulau-chip').forEach(chip => {
     });
 });
 
-/* Hamburger */
+
 document.getElementById('hamburger').addEventListener('click', () => {
     document.getElementById('navMenu').classList.toggle('active');
 });

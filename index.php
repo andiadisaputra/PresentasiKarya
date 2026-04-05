@@ -19,7 +19,6 @@ $totalJalur = 0;
 </head>
 <body>
 
-<!-- NAVBAR -->
 <nav class="navbar">
   <div class="nav-container">
     <div class="logo"><a href="#">pendaki.id</a></div>

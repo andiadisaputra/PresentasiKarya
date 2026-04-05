@@ -1,5 +1,5 @@
-</div> <!-- content -->
-</div> <!-- wrapper -->
+</div> 
+</div> 
 
 <script src="/pendaki.id/Admin/assets/js/admin.js"></script>
 </body>

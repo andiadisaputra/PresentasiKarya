@@ -33,9 +33,7 @@ body {
 
 }
 
-/* ========================
-   NAVBAR — TIDAK DIUBAH
-======================== */
+
 .navbar {
     background: white;
     padding: 15px 5%;
@@ -101,13 +99,13 @@ body {
     background: #333;
     margin: 4px 0;
 }
-/* ===== PAGE ===== */
+
 .gunung-page {
     padding: 110px 7% 80px;
     min-height: 100vh;
 }
 
-/* ===== HERO HEADER ===== */
+
 .page-header {
     text-align: center;
     margin-bottom: 48px;
@@ -158,7 +156,7 @@ body {
     z-index: 1;
 }
 
-/* ===== FILTER BAR ===== */
+
 .filter-bar {
     background: var(--white);
     padding: 20px 24px;
@@ -205,7 +203,7 @@ body {
     box-shadow: 0 0 0 3px rgba(61,107,68,0.1);
 }
 
-/* ===== SECTION HEADINGS ===== */
+
 .h4-gunung {
     text-align: center;
     margin-top: -8px;
@@ -225,7 +223,7 @@ body {
     font-weight: 400;
 }
 
-/* Override the inline popular subtitle */
+
 p[style*="color:red"] {
     text-align: center !important;
     color: var(--stone) !important;
@@ -234,7 +232,7 @@ p[style*="color:red"] {
     font-weight: 400 !important;
 }
 
-/* ===== CTA BUTTON ===== */
+
 .btn-primary {
     display: inline-flex;
     align-items: center;
@@ -257,7 +255,7 @@ p[style*="color:red"] {
     box-shadow: 0 6px 20px rgba(26,58,31,0.2);
 }
 
-/* ===== CARD GRID ===== */
+
 .gunung-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -265,7 +263,7 @@ p[style*="color:red"] {
     padding-top: 4px;
 }
 
-/* ===== CARD ===== */
+
 .card {
     background: var(--white);
     border-radius: 16px;
@@ -294,7 +292,7 @@ p[style*="color:red"] {
     height: 200px;
 }
 
-/* If no wrapper div in PHP, target img directly */
+
 .card img {
     width: 100%;
     height: 200px;
@@ -322,7 +320,7 @@ p[style*="color:red"] {
     gap: 4px;
 }
 
-/* ===== BADGE ===== */
+
 .badge-populer {
     position: absolute;
     top: 12px;
@@ -337,7 +335,7 @@ p[style*="color:red"] {
     box-shadow: 0 2px 8px rgba(224,124,36,0.35);
 }
 
-/* ===== EMPTY STATE ===== */
+
 .empty-state {
     grid-column: 1 / -1;
     text-align: center;
@@ -350,7 +348,7 @@ p[style*="color:red"] {
     opacity: 0.35;
 }
 
-/* ===== FADE IN ANIMATION ===== */
+
 @keyframes fadeUp {
     from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: translateY(0); }
@@ -369,7 +367,7 @@ p[style*="color:red"] {
 .card:nth-child(7) { animation-delay: 0.35s; }
 .card:nth-child(8) { animation-delay: 0.40s; }
 
-/* ===== RESPONSIVE ===== */
+
 @media (max-width: 900px) {
     .filter-bar {
         grid-template-columns: 1fr 1fr;

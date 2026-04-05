@@ -1,9 +1,6 @@
 <?php
 include "api/db.php";
 
-/* =========================
-   DATA PROVINSI
-========================= */
 $provinsiData    = [
   "Sumatera" => ["Aceh","Sumatera Utara","Sumatera Barat","Riau","Kepulauan Riau","Jambi","Sumatera Selatan","Bangka Belitung","Bengkulu","Lampung"],
   "Jawa" => ["DKI Jakarta","Jawa Barat","Jawa Tengah","DI Yogyakarta","Jawa Timur","Banten"],
@@ -25,38 +22,31 @@ $provAktif  = $_GET['provinsi'] ?? '';
 
 $search = $_GET['search'] ?? '';
 $empty = $_GET['empty'] ?? false;
-/* =========================
-   BASE QUERY
-========================= */
+
 $sql = "SELECT mountains.*, pulau.nama as nama_pulau 
         FROM mountains 
         LEFT JOIN pulau ON mountains.pulau_id = pulau.id";
 
 $where = [];
 
-/* =========================
-   FILTER
-========================= */
-
-/* SEARCH */
 if (!empty($_GET['search'])) {
   $search = mysqli_real_escape_string($conn, $_GET['search']);
   $where[] = "mountains.name LIKE '%$search%'";
 }
 
-/* PULAU */
+
 if (!empty($_GET['pulau'])) {
   $pulau = mysqli_real_escape_string($conn, $_GET['pulau']);
   $where[] = "pulau.nama = '$pulau'";
 }
 
-/* PROVINSI */
+
 if (!empty($_GET['provinsi'])) {
   $prov = mysqli_real_escape_string($conn, $_GET['provinsi']);
   $where[] = "mountains.province = '$prov'";
 }
 
-/* KETINGGIAN */
+
 if (!empty($_GET['ketinggian'])) {
   if ($_GET['ketinggian'] == 'tinggi') {
     $where[] = "mountains.height > 3000";
@@ -67,19 +57,16 @@ if (!empty($_GET['ketinggian'])) {
   }
 }
 
-/* DEFAULT (tanpa filter) */
+
 if (empty($where)) {
   $where[] = "mountains.is_popular = 1";
 }
 
-/* APPLY WHERE */
+
 if (!empty($where)) {
   $sql .= " WHERE " . implode(" AND ", $where);
 }
 
-/* =========================
-   SORT
-========================= */
 $order = "ORDER BY mountains.name ASC";
 if (!empty($_GET['sort']) && $_GET['sort'] === 'za') {
   $order = "ORDER BY mountains.name DESC";
@@ -87,11 +74,6 @@ if (!empty($_GET['sort']) && $_GET['sort'] === 'za') {
 
 $sql .= " $order";
 
-/* =========================
-   LIMIT
-========================= */
-
-// default (tanpa filter apapun)
 if (
   empty($_GET['search']) &&
   empty($_GET['pulau']) &&
@@ -101,12 +83,12 @@ if (
   $sql .= " LIMIT 8";
 }
 
-// hanya filter pulau
+
 elseif ($onlyPulau) {
   $sql .= " LIMIT 20";
 }
 
-/* EKSEKUSI */
+
 $query = mysqli_query($conn, $sql);
 ?>
 
@@ -146,14 +128,14 @@ $query = mysqli_query($conn, $sql);
     <p>Temukan gunung berdasarkan pulau, provinsi, dan ketinggian.</p>
   </div>
 
-  <!-- FILTER -->
+  
   <form method="GET" class="filter-bar">
 
 <input type="text" name="search" id="searchInput"
   placeholder="Cari nama gunung..."
   value="<?= $_GET['search'] ?? '' ?>">
 
-    <!-- PULAU (DINAMIS DARI DB) -->
+    
     <select name="pulau" id="pulauSelect" onchange="updateProvinsi(); this.form.submit();">
       <option value="">Semua Pulau</option>
       <?php
@@ -171,7 +153,7 @@ $query = mysqli_query($conn, $sql);
   <option value="">Semua Provinsi</option>
 </select>
 
-    <!-- KETINGGIAN -->
+    
     <select name="ketinggian" onchange="this.form.submit()">
       <option value="">Semua Ketinggian</option>
       <option value="tinggi" <?= ($_GET['ketinggian'] ?? '')=='tinggi'?'selected':'' ?>>
@@ -185,7 +167,7 @@ $query = mysqli_query($conn, $sql);
       </option>
     </select>
 
-    <!-- SORT -->
+    
     <select name="sort" onchange="this.form.submit()">
       <option value="az" <?= ($_GET['sort'] ?? 'az')=='az'?'selected':'' ?>>
         A - Z
@@ -232,7 +214,7 @@ $search   = $_GET['search'] ?? '';
 
 <?php endif; ?>
 
-  <!-- GRID -->
+  
   <div class="gunung-grid">
 
   <?php if(mysqli_num_rows($query) > 0): ?>
@@ -290,7 +272,7 @@ function updateProvinsi() {
   }
 }
 
-// load awal (saat reload)
+
 updateProvinsi();
 </script>
 <script>

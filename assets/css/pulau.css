@@ -109,7 +109,7 @@ body {
     overflow: hidden;
 }
 
-/* MAP */
+
 .map-wrapper {
     flex: 0 0 58%;
     position: relative;
@@ -137,7 +137,7 @@ body {
     pointer-events: none;
 }
 
-/* BOTTOM PULAU */
+
 .pulau-bottom {
     flex: 1;
     overflow: hidden;
@@ -218,16 +218,14 @@ body {
 
 .pulau-chip.active .chip-count { color: rgba(255,255,255,0.55); }
 
-/* ========================
-   HALAMAN DETAIL PULAU (detail_pulau.php)
-======================== */
+
 .detail-page {
     min-height: calc(100vh - 64px);
     display: flex;
     flex-direction: column;
 }
 
-/* HERO */
+
 .detail-hero {
     margin-top: -72px;
     background: var(--dark);
@@ -329,7 +327,7 @@ body {
     margin-top: 4px;
 }
 
-/* DETAIL BODY */
+
 .detail-body {
     flex: 1;
     padding: 28px 6% 60px;
@@ -338,7 +336,7 @@ body {
     gap: 28px;
 }
 
-/* FILTER SECTION */
+
 .filter-section {
     display: flex;
     flex-direction: column;
@@ -383,7 +381,7 @@ body {
     color: var(--white);
 }
 
-/* SORT BAR */
+
 .sort-bar {
     display: flex;
     align-items: center;
@@ -427,14 +425,14 @@ body {
     border-color: var(--moss);
 }
 
-/* GUNUNG GRID */
+
 .gunung-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 20px;
 }
 
-/* CARD GUNUNG */
+
 .g-card {
     background: var(--white);
     border-radius: 16px;
@@ -508,7 +506,7 @@ body {
     color: var(--moss);
 }
 
-/* EMPTY STATE */
+
 .empty-state {
     grid-column: 1 / -1;
     text-align: center;
@@ -517,7 +515,7 @@ body {
     font-size: 14px;
 }
 
-/* FADE ANIMATION */
+
 @keyframes fadeUp {
     from { opacity: 0; transform: translateY(16px); }
     to   { opacity: 1; transform: translateY(0); }

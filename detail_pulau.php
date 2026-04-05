@@ -1,11 +1,11 @@
 <?php
 include "api/db.php";
 
-/* ===== VALIDASI ID ===== */
+
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 if (!$id) { header("Location: pulau.php"); exit; }
 
-/* ===== DATA PULAU ===== */
+
 $sqlPulau = "
     SELECT 
         pulau.*,
@@ -21,7 +21,7 @@ $pulau    = mysqli_fetch_assoc($resPulau);
 
 if (!$pulau) { header("Location: pulau.php"); exit; }
 
-/* ===== DAFTAR PROVINSI DI PULAU INI ===== */
+
 $sqlProv = "
     SELECT DISTINCT province 
     FROM mountains 
@@ -34,7 +34,7 @@ while ($row = mysqli_fetch_assoc($resProv)) {
     $provinsis[] = $row['province'];
 }
 
-/* ===== FILTER & SORT ===== */
+
 $provFilter = $_GET['provinsi'] ?? '';
 $sortBy     = $_GET['sort'] ?? 'popular';
 
@@ -70,10 +70,10 @@ $totalGunung  = mysqli_num_rows($resMountains);
 </head>
 <body>
 
-<!-- DETAIL PAGE -->
+
 <div class="detail-page">
 
-    <!-- HERO -->
+    
     <div class="detail-hero">
         <a href="pulau.php" class="back-link">
             <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -106,10 +106,10 @@ $totalGunung  = mysqli_num_rows($resMountains);
         </div>
     </div>
 
-    <!-- BODY -->
+    
     <div class="detail-body">
 
-        <!-- FILTER PROVINSI -->
+        
         <?php if (!empty($provinsis)): ?>
         <div class="filter-section">
             <div class="filter-label">Filter Provinsi</div>
@@ -128,7 +128,7 @@ $totalGunung  = mysqli_num_rows($resMountains);
         </div>
         <?php endif; ?>
 
-        <!-- SORT BAR -->
+        
         <div class="sort-bar">
             <div class="sort-bar-title">
                 Daftar Gunung
@@ -149,7 +149,7 @@ $totalGunung  = mysqli_num_rows($resMountains);
             </form>
         </div>
 
-        <!-- GRID GUNUNG -->
+        
         <div class="gunung-grid">
             <?php if ($totalGunung > 0): ?>
                 <?php while ($m = mysqli_fetch_assoc($resMountains)): ?>

@@ -8,7 +8,6 @@ $response = [
   "status" => "list"
 ];
 
-/* ===== 1. CEK GUNUNG ===== */
 $stmt = $conn->prepare("SELECT id, name FROM mountains WHERE name = ? LIMIT 1");
 $stmt->bind_param("s", $q);
 $stmt->execute();
@@ -23,7 +22,6 @@ if ($row = $res->fetch_assoc()) {
   exit;
 }
 
-/* ===== 2. DATA PULAU & PROVINSI ===== */
 $provinsiData = [
   "Sumatera" => ["Aceh","Sumatera Utara","Sumatera Barat","Riau","Kepulauan Riau","Jambi","Sumatera Selatan","Bangka Belitung","Bengkulu","Lampung"],
   "Jawa" => ["DKI Jakarta","Jawa Barat","Jawa Tengah","DI Yogyakarta","Jawa Timur","Banten"],
@@ -34,7 +32,6 @@ $provinsiData = [
   "Papua" => ["Papua","Papua Barat","Papua Barat Daya","Papua Tengah","Papua Pegunungan","Papua Selatan"]
 ];
 
-/* ===== 3. CEK PULAU ===== */
 foreach ($provinsiData as $pulau => $provinsiList) {
   if (strtolower($pulau) === $qLower) {
     echo json_encode([
@@ -45,7 +42,6 @@ foreach ($provinsiData as $pulau => $provinsiList) {
     exit;
   }
 
-  /* ===== 4. CEK PROVINSI ===== */
   foreach ($provinsiList as $prov) {
     if (strtolower($prov) === $qLower) {
       echo json_encode([
@@ -58,7 +54,6 @@ foreach ($provinsiData as $pulau => $provinsiList) {
   }
 }
 
-/* ===== DEFAULT ===== */
 echo json_encode([
   "status" => "list"
 ]);

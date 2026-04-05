@@ -11,10 +11,6 @@ html {
     scrollbar-width: none;
 }
 
-
-/* ========================
-   NAVBAR — TIDAK DIUBAH
-======================== */
 .navbar {
     background: white;
     padding: 15px 5%;
@@ -81,10 +77,6 @@ html {
     margin: 4px 0;
 }
 
-
-/* ========================
-   HOME
-======================== */
 .home {
     min-height: 100vh;
     display: flex;
@@ -118,10 +110,6 @@ html {
     margin: 0 auto;
 }
 
-
-/* ========================
-   WELCOME TAG
-======================== */
 .welcome-tag {
     display: inline-flex;
     align-items: center;
@@ -153,10 +141,6 @@ html {
     letter-spacing: 0.3px;
 }
 
-
-/* ========================
-   JUDUL
-======================== */
 .home h1 {
     font-size: clamp(32px, 5vw, 54px);
     font-weight: 800;
@@ -170,10 +154,6 @@ html {
     color: #86efac;
 }
 
-
-/* ========================
-   SUBTITLE
-======================== */
 .home .subtitle {
     font-size: clamp(13px, 1.8vw, 15px);
     color: rgba(255, 255, 255, 0.52);
@@ -182,10 +162,6 @@ html {
     margin-bottom: 32px;
 }
 
-
-/* ========================
-   SEARCH BOX — pill
-======================== */
 .search-box {
     display: flex;
     max-width: 460px;
@@ -237,9 +213,6 @@ html {
 }
 
 
-/* ========================
-   SEARCH MESSAGE
-======================== */
 .search-message {
     font-size: 12px;
     color: #fca5a5;
@@ -249,9 +222,7 @@ html {
 }
 
 
-/* ========================
-   STATS
-======================== */
+
 .stats {
     display: flex;
     justify-content: center;
@@ -285,19 +256,11 @@ html {
     margin-top: 5px;
 }
 
-
-/* ========================
-   GUNUNG PAGE
-======================== */
 .gunung-page {
     padding: 110px 7% 80px;
     min-height: 100vh;
 }
 
-
-/* ========================
-   RESPONSIVE
-======================== */
 @media (max-width: 768px) {
     .nav-menu {
         position: absolute;

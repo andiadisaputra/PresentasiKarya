@@ -15,7 +15,7 @@ if (mysqli_num_rows($query) == 0) {
 
 $gunung = mysqli_fetch_assoc($query);
 
-/* ====== SAFE DEFAULT ====== */
+
 $name       = htmlspecialchars($gunung['name'] ?? '');
 $image      = htmlspecialchars($gunung['image'] ?? 'default.jpg');
 $province   = htmlspecialchars($gunung['province'] ?? '-');
@@ -24,8 +24,8 @@ $height     = number_format($gunung['height'] ?? 0);
 $difficulty = ucfirst($gunung['difficulty'] ?? '-');
 $status     = $gunung['status'] ?? 'maintenance';
 $description = nl2br(htmlspecialchars($gunung['deskripsi'] ?? '-'));
-$jumlahJalur = 3; // nanti dari tabel jalur
-$ratingAvg = 4.7; // nanti dari tabel review
+$jumlahJalur = 3; 
+$ratingAvg = 4.7; 
 
 $routes = mysqli_query($conn, "
     SELECT * FROM mountain_routes
@@ -33,7 +33,7 @@ $routes = mysqli_query($conn, "
     ORDER BY id ASC
 ");
 
-/* ===== STATUS BADGE ===== */
+
 $statusClass = $status === 'open' ? 'open' :
               ($status === 'closed' ? 'closed' : 'maint');
 
@@ -52,7 +52,7 @@ $statusText = $status === 'open' ? 'Dibuka' :
 </head>
 <body>
 
-<!-- ================= NAVBAR ================= -->
+
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo">
@@ -69,7 +69,7 @@ $statusText = $status === 'open' ? 'Dibuka' :
     </div>
 </nav>
 
-<!-- ================= HERO ================= -->
+
 <section class="hero-split">
 
     <div class="hero-left">
@@ -120,7 +120,7 @@ $statusText = $status === 'open' ? 'Dibuka' :
 
 </section>
 
-<!-- ================= TAB NAV ================= -->
+
 
 <div class="tab-nav">
   <a href="#overview" class="tab-btn">Overview</a>
@@ -134,7 +134,7 @@ $statusText = $status === 'open' ? 'Dibuka' :
 
 <div class="tab-wrapper">
 
-<!-- ================= OVERVIEW ================= -->
+
 <div id="overview" class="tab-content active">
 
     <div class="card">
@@ -144,7 +144,7 @@ $statusText = $status === 'open' ? 'Dibuka' :
 
 </div>
 
-<!-- ================= JALUR (NANTI DINAMIS) ================= -->
+
 <div id="jalur" class="tab-content">
 
     <div class="card">
@@ -208,7 +208,7 @@ $statusText = $status === 'open' ? 'Dibuka' :
 
 </div>
 
-<!-- ================= PETA ================= -->
+
 <div id="peta" class="tab-content">
     <div class="card">
         <div class="card-title">Peta Interaktif</div>
@@ -216,7 +216,7 @@ $statusText = $status === 'open' ? 'Dibuka' :
     </div>
 </div>
 
-<!-- ================= INFORMASI ================= -->
+
 <div id="informasi" class="tab-content">
     <div class="card">
         <div class="card-title">Informasi Tambahan</div>
@@ -224,7 +224,7 @@ $statusText = $status === 'open' ? 'Dibuka' :
     </div>
 </div>
 
-<!-- ================= LOGISTIK ================= -->
+
 <div id="logistik" class="tab-content">
     <div class="card">
         <div class="card-title">Logistik & Perlengkapan</div>
@@ -232,7 +232,7 @@ $statusText = $status === 'open' ? 'Dibuka' :
     </div>
 </div>
 
-<!-- ================= CUACA ================= -->
+
 <div id="cuaca" class="tab-content">
     <div class="card">
         <div class="card-title">Cuaca Real-Time</div>
@@ -240,7 +240,7 @@ $statusText = $status === 'open' ? 'Dibuka' :
     </div>
 </div>
 
-<!-- ================= AKTIVITAS ================= -->
+
 <div id="aktivitas" class="tab-content">
     <div class="card">
         <div class="card-title">Aktivitas & Review</div>
@@ -261,16 +261,16 @@ tabs.forEach(tab => {
 
     const target = this.getAttribute("href");
 
-    // hapus active dari semua tab
+
     tabs.forEach(t => t.classList.remove("active"));
 
-    // hapus active dari semua content
+
     contents.forEach(c => c.classList.remove("active"));
 
-    // aktifkan tab yg diklik
+
     this.classList.add("active");
 
-    // aktifkan content target
+
     document.querySelector(target).classList.add("active");
 
   });

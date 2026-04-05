@@ -5,7 +5,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap');
 
-/* ===== VARIABLES ===== */
+
 :root {
   --blue-950:   #0a1628;
   --blue-900:   #0f2044;
@@ -53,7 +53,7 @@
   --t-base: 0.2s var(--ease);
 }
 
-/* ===== RESET ===== */
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { height: 100%; }
 
@@ -192,15 +192,15 @@ a { text-decoration: none; }
    STAT CARDS (3 kartu di atas tabel)
    ============================================================ */
 
-/* Wrapper — pakai div biasa dengan inline style="display:flex;gap:15px;margin-bottom:20px" */
-/* atau bungkus dengan class .cards */
+
+
 
 .cards {
   display: flex;
   gap: 14px;
 }
 
-/* .card yang berdiri sendiri sebagai stat widget */
+
 .topbar ~ div > .card,
 .cards > .card {
   flex: 1;
@@ -209,7 +209,7 @@ a { text-decoration: none; }
   overflow: hidden;
 }
 
-/* Semua .card sebagai stat strip (deteksi inline) */
+
 div[style*="display:flex"] > .card {
   flex: 1;
   padding: 18px 20px;
@@ -238,14 +238,14 @@ div[style*="display:flex"] > .card::before {
   transition: box-shadow var(--t-base);
 }
 
-/* Card dengan tabel: padding ada di dalam */
+
 .card > form,
 .card > table,
 .card > .table {
   padding: 0;
 }
 
-/* Padding default untuk card konten */
+
 .card > *:not(table):not(.table) {
   padding-left: 22px;
   padding-right: 22px;
@@ -470,9 +470,6 @@ form[method="GET"] button[type="submit"]:hover {
   gap: 6px;
 }
 
-/* ============================================================
-   BADGE
-   ============================================================ */
 
 .badge {
   display: inline-flex;
@@ -515,9 +512,6 @@ form[method="GET"] button[type="submit"]:hover {
 }
 .badge.blue::before { background: var(--blue-600); }
 
-/* ============================================================
-   PAGINATION
-   ============================================================ */
 
 .main div[style*="margin-top"] a,
 .pagination a {
@@ -545,9 +539,6 @@ form[method="GET"] button[type="submit"]:hover {
   color: var(--blue-700);
 }
 
-/* ============================================================
-   FORM (create & edit pages)
-   ============================================================ */
 
 .form {
   padding: 28px 30px;
@@ -686,9 +677,6 @@ input[type="file"]::file-selector-button:hover { background: var(--blue-100); }
   border-bottom: 1.5px solid var(--blue-100);
 }
 
-/* ============================================================
-   PAGE HEADER
-   ============================================================ */
 
 .page-header {
   display: flex;
@@ -711,9 +699,6 @@ input[type="file"]::file-selector-button:hover { background: var(--blue-100); }
 
 .page-header .breadcrumb a:hover { text-decoration: underline; }
 
-/* ============================================================
-   TABLE EMPTY STATE
-   ============================================================ */
 
 .table-empty {
   text-align: center;
@@ -726,9 +711,6 @@ input[type="file"]::file-selector-button:hover { background: var(--blue-100); }
   margin-top: 8px;
 }
 
-/* ============================================================
-   DROPZONE
-   ============================================================ */
 
 .dropzone {
   position: relative;
@@ -848,7 +830,7 @@ input[type="file"]::file-selector-button:hover { background: var(--blue-100); }
 
 .preview-remove:hover { background: #fecaca; }
 
-/* Legacy drop-zone class */
+
 .drop-zone {
   border: 2px dashed var(--gray-300);
   padding: 40px;
@@ -864,19 +846,13 @@ input[type="file"]::file-selector-button:hover { background: var(--blue-100); }
 .drop-zone:hover { background: var(--gray-100); border-color: var(--gray-400); }
 .drop-zone.dragover { background: var(--blue-50); border-color: var(--blue-500); }
 
-/* ============================================================
-   RESPONSIVE — Tablet ≤ 1024px
-   ============================================================ */
+
 
 @media (max-width: 1024px) {
   :root { --sidebar-w: 200px; }
   .main { padding: 22px 20px; }
   .form { padding: 22px 24px; }
 }
-
-/* ============================================================
-   RESPONSIVE — Mobile ≤ 768px
-   ============================================================ */
 
 @media (max-width: 768px) {
   body { flex-direction: column; }
@@ -932,10 +908,6 @@ input[type="file"]::file-selector-button:hover { background: var(--blue-100); }
   .form-actions { flex-wrap: wrap; }
   .btn-primary { font-size: 13px; padding: 9px 14px; }
 }
-
-/* ============================================================
-   RESPONSIVE — Small Mobile ≤ 480px
-   ============================================================ */
 
 @media (max-width: 480px) {
   div[style*="display:flex"] > .card { padding: 14px 14px; }
