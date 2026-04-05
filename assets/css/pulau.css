@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    scrollbar-color: #c8d8c4 transparent;
+}
+
+:root {
+    --forest: #1a3a1f;
+    --moss: #3d6b44;
+    --sage: #7aab7e;
+    --mist: #e8f0e9;
+    --cream: #f7f5f0;
+    --stone: #8c9490;
+    --bark: #3a2e28;
+    --amber: #e07c24;
+    --white: #ffffff;
+    --andi: rgb(13, 65, 17);
+}
+
+body {
+    padding-top: 70px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+}
+
+/* ========================
+   NAVBAR — TIDAK DIUBAH
+======================== */
+.navbar {
+    background: white;
+    padding: 15px 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #1b5e20;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-menu li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-menu li a:hover {
+    color: #1b5e20;
+}
+
+.login-btn {
+    padding: 8px 18px;
+    background: #1b5e20;
+    color: white !important;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #2e7d32;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #333;
+    margin: 4px 0;
+}
+/* ===== LAYOUT ===== */
+.container {
+    display: flex;
+    height: calc(100vh - 70px);
+}
+
+/* MAP */
+#map {
+    width: 70%;
+    height: 100%;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 30%;
+    height: 100%;
+    overflow-y: auto;
+    background: #f9f9f9;
+    padding: 15px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    border: 1px solid #eee;
+}
+
+.card:hover {
+    background: #e6f7ec;
+}
+
+.card.active {
+    border: 2px solid #16a34a;
+    background: #f0fdf4;
+}
+
+.card h4 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.card p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #555;
+}

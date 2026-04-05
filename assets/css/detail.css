@@ -1,0 +1,376 @@
+/* ============================================================
+   detail.css  —  pendaki.id  (Mountain Detail Page)
+   Aesthetic: natural-editorial, earthy refined
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── RESET ─────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'inter', sans-serif;
+  /* background:
+    radial-gradient(circle at top, #f8f4ed 0%, #efe9df 40%, #e6dfd4 100%);
+  color: #3b3830; */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+html{
+    scrollbar-width: none;
+}
+
+/* ===== NAVBAR (SAMA DENGAN HALAMAN GUNUNG) ===== */
+.navbar {
+    background: white;
+    padding: 15px 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #1b5e20;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-menu li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-menu li a:hover {
+    color: #1b5e20;
+}
+
+.login-btn {
+    padding: 8px 18px;
+    background: #1b5e20;
+    color: white !important;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #2e7d32;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #333;
+    margin: 4px 0;
+}
+/* .detail-page {
+  width: 100%;
+  padding: 110px 24px 80px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+} */
+/* ── HERO ──────────────────────────────────── */
+/* Container agar tidak full lebar layar */
+.hero-split {
+  width: 92%;
+  max-width: 1250px;
+  margin: 110px auto 40px auto;
+  display: flex;
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.12);
+}
+
+/* LEFT IMAGE */
+.hero-left {
+  flex: 3.3;
+  min-height: 380px;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s ease;
+}
+
+.hero-left:hover .hero-img {
+  transform: scale(1.05);
+}
+
+/* RIGHT INFO */
+.hero-right {
+  flex: 1;
+  padding: 50px 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Status */
+.status-badge {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* Name */
+.gunung-name {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1f2937;
+}
+
+/* Location */
+.gunung-lokasi {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin-bottom: 22px;
+}
+
+.divider {
+  width: 60px;
+  height: 3px;
+  background: #1f2937;
+  border-radius: 4px;
+  margin-bottom: 24px;
+}
+
+/* Stats */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px 30px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-val {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.stat-lbl {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+
+/* ── STATUS ───────────────────────────────── */
+.status-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  z-index: 3;
+  backdrop-filter: blur(8px);
+}
+
+.status-badge.open {
+  background: rgba(26,46,26,0.85);
+  color: #d4edda;
+  box-shadow: 0 0 0 6px rgba(26,46,26,0.2);
+}
+
+.status-badge.closed {
+  background: rgba(127,29,29,0.85);
+  color: #ffd7d7;
+  box-shadow: 0 0 0 6px rgba(127,29,29,0.2);
+}
+
+/* ── HERO INFO ────────────────────────────── */
+.hero-info {
+  padding: 32px 48px 42px;
+}
+
+.gunung-name {
+  font-family: 'Lora', serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  color: #1a2e1a;
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+  margin-bottom: 10px;
+}
+
+.gunung-name::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 3px;
+  background: #1a2e1a;
+  margin-top: 14px;
+  border-radius: 2px;
+}
+
+.gunung-lokasi {
+  font-size: 15px;
+  color: #9a9080;
+  margin-top: 6px;
+}
+
+.divider {
+  height: 1px;
+  background: #ede8e0;
+  margin: 28px 0;
+}
+
+/* ── STATS ────────────────────────────────── */
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  background: #f9f6f1;
+  padding: 24px 28px;
+  border-radius: 20px;
+}
+
+.stat-item {
+  flex: 1;
+}
+
+.stat-val {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1e3a1e;
+}
+
+.stat-lbl {
+  font-size: 11px;
+  color: #9a9080;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ── TAB NAV ──────────────────────────────── */
+
+.tab-nav {
+  width: 100%;
+  max-width: 900px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 6px;
+  display: flex;
+  gap: 6px;
+  box-shadow: 0 10px 30px rgba(30,58,30,0.12);
+  margin-bottom: 20px;
+  position: sticky;
+  top: 90px;
+  z-index: 50;
+    animation: fadeUp .45s ease both;
+  animation-delay: .15s;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: #9a9080;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.tab-btn:hover {
+  background: #f4efe7;
+  color: #1a2e1a;
+}
+
+.tab-btn.active {
+  background: #1a2e1a;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(26,46,26,0.45);
+}
+/* ── CONTENT ──────────────────────────────── */
+.tab-wrapper {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+  animation: fadeUp .35s ease both;
+}
+
+/* ── CARD ─────────────────────────────────── */
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 28px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 30px rgba(30,58,30,0.1);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(30,58,30,0.18);
+}
+
+.card-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #b5a898;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+/* ── ANIMATION ────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ───────────────────────────── */
+@media (max-width: 768px) {
+  body { padding: 100px 16px 60px; }
+  .hero-image-wrap { height: 260px; }
+  .hero-info { padding: 24px; }
+  .stats-row { gap: 16px; }
+}

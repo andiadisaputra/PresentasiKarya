@@ -1,0 +1,943 @@
+/* ============================================================
+   PENDAKI ADMIN — Unified Stylesheet
+   Professional Blue Theme | Responsive
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap');
+
+/* ===== VARIABLES ===== */
+:root {
+  --blue-950:   #0a1628;
+  --blue-900:   #0f2044;
+  --blue-800:   #1a3a6e;
+  --blue-700:   #1d4ed8;
+  --blue-600:   #2563eb;
+  --blue-500:   #3b82f6;
+  --blue-400:   #60a5fa;
+  --blue-100:   #dbeafe;
+  --blue-50:    #eff6ff;
+
+  --gray-950:   #030712;
+  --gray-900:   #111827;
+  --gray-700:   #374151;
+  --gray-500:   #6b7280;
+  --gray-400:   #9ca3af;
+  --gray-300:   #d1d5db;
+  --gray-200:   #e5e7eb;
+  --gray-100:   #f3f4f6;
+  --gray-50:    #f9fafb;
+  --white:      #ffffff;
+
+  --success:        #16a34a;
+  --success-bg:     #dcfce7;
+  --success-border: #bbf7d0;
+  --danger:         #dc2626;
+  --danger-bg:      #fee2e2;
+  --danger-border:  #fca5a5;
+  --warn:           #b45309;
+  --warn-bg:        #fef3c7;
+  --warn-border:    #fde68a;
+
+  --sidebar-w: 220px;
+
+  --r-sm:  6px;
+  --r-md:  8px;
+  --r-lg:  12px;
+  --r-xl:  14px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.07);
+  --shadow-md: 0 2px 8px rgba(0,0,0,.07);
+
+  --ease:   cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast: 0.15s var(--ease);
+  --t-base: 0.2s var(--ease);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; }
+
+body {
+  font-family: 'Instrument Sans', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gray-900);
+  background: var(--gray-100);
+  min-height: 100vh;
+  display: flex;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 99px; }
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+
+.sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: var(--blue-950);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+  z-index: 50;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: var(--white);
+  padding: 22px 18px 18px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.sidebar h2::before {
+  content: '⛰';
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  margin: 2px 8px;
+  border-radius: var(--r-md);
+  color: rgba(255,255,255,.5);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background var(--t-fast), color var(--t-fast);
+  position: relative;
+}
+
+.sidebar a:hover {
+  background: rgba(255,255,255,.07);
+  color: rgba(255,255,255,.85);
+}
+
+.sidebar a.active {
+  background: var(--blue-700);
+  color: var(--white);
+}
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeUp .35s var(--ease) both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   TOPBAR
+   ============================================================ */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.topbar h1 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--gray-950);
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+}
+
+.topbar small {
+  font-size: 12px;
+  color: var(--gray-500);
+}
+
+.main > h1 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--gray-950);
+  letter-spacing: -0.4px;
+}
+
+/* ============================================================
+   STAT CARDS (3 kartu di atas tabel)
+   ============================================================ */
+
+/* Wrapper — pakai div biasa dengan inline style="display:flex;gap:15px;margin-bottom:20px" */
+/* atau bungkus dengan class .cards */
+
+.cards {
+  display: flex;
+  gap: 14px;
+}
+
+/* .card yang berdiri sendiri sebagai stat widget */
+.topbar ~ div > .card,
+.cards > .card {
+  flex: 1;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Semua .card sebagai stat strip (deteksi inline) */
+div[style*="display:flex"] > .card {
+  flex: 1;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+div[style*="display:flex"] > .card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue-600), var(--blue-400));
+}
+
+/* ============================================================
+   CARD
+   ============================================================ */
+
+.card {
+  background: var(--white);
+  border-radius: var(--r-xl);
+  border: 0.5px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow var(--t-base);
+}
+
+/* Card dengan tabel: padding ada di dalam */
+.card > form,
+.card > table,
+.card > .table {
+  padding: 0;
+}
+
+/* Padding default untuk card konten */
+.card > *:not(table):not(.table) {
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.card > form {
+  padding: 20px 22px 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+/* ============================================================
+   FORM FILTER (dalam card)
+   ============================================================ */
+
+form[method="GET"] {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 20px 22px 0;
+  margin-bottom: 0;
+}
+
+form[method="GET"] input[type="text"],
+form[method="GET"] select {
+  padding: 8px 12px;
+  background: var(--gray-50);
+  border: 0.5px solid var(--gray-200);
+  border-radius: var(--r-md);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 13px;
+  color: var(--gray-900);
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+
+form[method="GET"] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239ca3af' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-color: var(--gray-50);
+  padding-right: 30px;
+  cursor: pointer;
+}
+
+form[method="GET"] input[type="text"]:focus,
+form[method="GET"] select:focus {
+  border-color: var(--blue-400);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+}
+
+form[method="GET"] input[type="text"]:hover,
+form[method="GET"] select:hover {
+  border-color: var(--gray-300);
+  background: var(--white);
+}
+
+form[method="GET"] label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-500);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+form[method="GET"] label input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--blue-600);
+  cursor: pointer;
+}
+
+form[method="GET"] button[type="submit"] {
+  padding: 8px 16px;
+  background: var(--gray-100);
+  border: 0.5px solid var(--gray-200);
+  border-radius: var(--r-md);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-700);
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+
+form[method="GET"] button[type="submit"]:hover {
+  background: var(--gray-200);
+  border-color: var(--gray-300);
+}
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table thead {
+  background: var(--gray-50);
+  border-bottom: 1.5px solid var(--gray-200);
+}
+
+.table th {
+  text-align: left;
+  padding: 11px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--gray-500);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 13px 16px;
+  border-bottom: 0.5px solid var(--gray-100);
+  color: var(--gray-700);
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  transition: background var(--t-fast);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background: var(--blue-50);
+}
+
+.table td:first-child {
+  color: var(--gray-400);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--blue-600);
+  color: var(--white);
+  padding: 9px 16px;
+  border-radius: var(--r-md);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background var(--t-fast), transform var(--t-fast);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background: var(--blue-700);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: var(--r-sm);
+  border: 0.5px solid transparent;
+  cursor: pointer;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  transition: transform var(--t-fast), background var(--t-fast);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn.warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: var(--warn-border);
+}
+
+.btn.warn:hover { background: #fde68a; }
+
+.btn.danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.btn.danger:hover { background: #fecaca; }
+
+.aksi {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ============================================================
+   BADGE
+   ============================================================ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.badge.green {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 0.5px solid var(--success-border);
+}
+.badge.green::before { background: var(--success); }
+
+.badge.red {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 0.5px solid var(--danger-border);
+}
+.badge.red::before { background: var(--danger); }
+
+.badge.blue {
+  background: var(--blue-100);
+  color: var(--blue-800);
+  border: 0.5px solid #bfdbfe;
+}
+.badge.blue::before { background: var(--blue-600); }
+
+/* ============================================================
+   PAGINATION
+   ============================================================ */
+
+.main div[style*="margin-top"] a,
+.pagination a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--r-sm);
+  border: 0.5px solid var(--gray-200);
+  background: var(--white);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-500);
+  text-decoration: none;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+  margin-right: 4px;
+}
+
+.main div[style*="margin-top"] a:hover,
+.pagination a:hover {
+  background: var(--blue-50);
+  border-color: var(--blue-400);
+  color: var(--blue-700);
+}
+
+/* ============================================================
+   FORM (create & edit pages)
+   ============================================================ */
+
+.form {
+  padding: 28px 30px;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gray-500);
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 13px;
+  background: var(--gray-50);
+  border: 0.5px solid var(--gray-200);
+  border-radius: var(--r-md);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+  color: var(--gray-900);
+  transition: border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input:hover, select:hover {
+  border-color: var(--gray-300);
+  background: var(--white);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--blue-500);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239ca3af' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-color: var(--gray-50);
+  padding-right: 34px;
+  cursor: pointer;
+}
+
+input[type="file"] {
+  padding: 9px 13px;
+  font-size: 13px;
+  color: var(--gray-500);
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 5px 12px;
+  background: var(--blue-50);
+  border: 0.5px solid var(--blue-100);
+  border-radius: var(--r-sm);
+  color: var(--blue-700);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--t-fast);
+}
+
+input[type="file"]::file-selector-button:hover { background: var(--blue-100); }
+
+.form-divider {
+  height: 1px;
+  background: var(--gray-100);
+  margin: 4px 0;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  border-radius: var(--r-md);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-500);
+  background: var(--gray-100);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.btn-cancel:hover {
+  background: var(--gray-200);
+  color: var(--gray-700);
+}
+
+.form-section-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--blue-600);
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--blue-100);
+}
+
+/* ============================================================
+   PAGE HEADER
+   ============================================================ */
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.page-header .breadcrumb {
+  font-size: 12px;
+  color: var(--gray-400);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.page-header .breadcrumb a {
+  color: var(--blue-600);
+  font-weight: 500;
+}
+
+.page-header .breadcrumb a:hover { text-decoration: underline; }
+
+/* ============================================================
+   TABLE EMPTY STATE
+   ============================================================ */
+
+.table-empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--gray-400);
+}
+
+.table-empty p {
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* ============================================================
+   DROPZONE
+   ============================================================ */
+
+.dropzone {
+  position: relative;
+  border: 2px dashed var(--gray-300);
+  border-radius: var(--r-lg);
+  background: var(--gray-50);
+  transition: border-color var(--t-base), background var(--t-base);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.dropzone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+.dropzone input[type="file"]:focus { box-shadow: none; }
+.dropzone:hover { border-color: var(--blue-400); background: var(--blue-50); }
+.dropzone.dragging { border-color: var(--blue-500); background: var(--blue-50); box-shadow: 0 0 0 3px rgba(59,130,246,.12); }
+.dropzone.has-file { border-style: solid; border-color: var(--blue-300); background: var(--blue-50); }
+
+.dropzone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 36px 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.dropzone-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 0.5px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-400);
+  margin-bottom: 4px;
+  transition: border-color var(--t-base), color var(--t-base);
+}
+
+.dropzone:hover .dropzone-icon,
+.dropzone.dragging .dropzone-icon {
+  border-color: var(--blue-300);
+  color: var(--blue-500);
+}
+
+.dropzone-text { font-size: 14px; font-weight: 600; color: var(--gray-700); }
+.dropzone-hint { font-size: 13px; color: var(--gray-400); }
+.dropzone-hint span { color: var(--blue-600); font-weight: 600; }
+.dropzone-type { font-size: 11.5px; color: var(--gray-300); margin-top: 2px; }
+
+.dropzone-preview {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  pointer-events: none;
+  z-index: 1;
+  position: relative;
+}
+
+.dropzone-preview img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  border: 0.5px solid var(--blue-100);
+  flex-shrink: 0;
+}
+
+.preview-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+
+.preview-info p {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-800);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 280px;
+}
+
+.preview-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 0.5px solid var(--danger-border);
+  border-radius: var(--r-sm);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: all;
+  z-index: 3;
+  position: relative;
+  transition: background var(--t-fast);
+  width: fit-content;
+}
+
+.preview-remove:hover { background: #fecaca; }
+
+/* Legacy drop-zone class */
+.drop-zone {
+  border: 2px dashed var(--gray-300);
+  padding: 40px;
+  text-align: center;
+  border-radius: var(--r-lg);
+  cursor: pointer;
+  transition: 0.3s ease;
+  background: var(--gray-50);
+  font-weight: 500;
+  color: var(--gray-500);
+}
+
+.drop-zone:hover { background: var(--gray-100); border-color: var(--gray-400); }
+.drop-zone.dragover { background: var(--blue-50); border-color: var(--blue-500); }
+
+/* ============================================================
+   RESPONSIVE — Tablet ≤ 1024px
+   ============================================================ */
+
+@media (max-width: 1024px) {
+  :root { --sidebar-w: 200px; }
+  .main { padding: 22px 20px; }
+  .form { padding: 22px 24px; }
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile ≤ 768px
+   ============================================================ */
+
+@media (max-width: 768px) {
+  body { flex-direction: column; }
+
+  .sidebar {
+    width: 100%;
+    min-height: unset;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 10px;
+    position: sticky;
+    top: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+
+  .sidebar::-webkit-scrollbar { display: none; }
+
+  .sidebar h2 {
+    padding: 14px 10px;
+    border-bottom: none;
+    border-right: 1px solid rgba(255,255,255,.07);
+    margin-bottom: 0;
+    margin-right: 6px;
+    white-space: nowrap;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .sidebar a {
+    margin: 8px 3px;
+    padding: 8px 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  .main { padding: 16px 14px; gap: 14px; }
+  .topbar h1, .main > h1 { font-size: 18px; }
+
+  div[style*="display:flex"] > .card { flex: 1; padding: 14px 16px; }
+
+  .card:has(.table) { overflow-x: auto; }
+  .table { min-width: 520px; }
+
+  form[method="GET"] { gap: 8px; }
+
+  .form { padding: 18px; gap: 14px; max-width: 100%; }
+  .form-row { grid-template-columns: 1fr; gap: 14px; }
+  .form-actions { flex-wrap: wrap; }
+  .btn-primary { font-size: 13px; padding: 9px 14px; }
+}
+
+/* ============================================================
+   RESPONSIVE — Small Mobile ≤ 480px
+   ============================================================ */
+
+@media (max-width: 480px) {
+  div[style*="display:flex"] > .card { padding: 14px 14px; }
+  .main { padding: 12px 10px; }
+}

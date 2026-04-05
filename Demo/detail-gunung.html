@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gunung Rinjani — pendaki.id</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/detail.css">
+</head>
+<body>
+
+
+    <nav class="navbar">
+        <div class="nav-container">
+            
+            <!-- Logo / Brand -->
+            <div class="logo">
+                <a href="#">pendaki.id</a>
+            </div>
+
+            <!-- Menu -->
+            <ul class="nav-menu">
+                <li><a href="andi.html">Home</a></li>
+                <li><a href="gunung.html">Gunung</a></li>
+                <li><a href="pulau.html">Pulau</a></li>
+                <li><a href="#">Peta</a></li>
+                <li><a href="#">Tentang</a></li>
+                <li><a href="#" class="login-btn">Login</a></li>
+            </ul>
+            <!-- Hamburger -->
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ======= HERO ======= -->
+    <section class="hero">
+        <div class="hero-image-wrap">
+            <img src="Rinjani.jpeg" alt="Gunung Rinjani" class="hero-img">
+            <div class="status-badge open">● Dibuka</div>
+        </div>
+
+        <div class="hero-info">
+            <h1 class="gunung-name">Gunung Rinjani</h1>
+            <p class="gunung-lokasi">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                Lombok, Nusa Tenggara Barat
+            </p>
+            <div class="divider"></div>
+            <div class="stats-row">
+                <div class="stat-item"><span class="stat-val">3.726</span><span class="stat-lbl">MDPL</span></div>
+                <div class="stat-sep"></div>
+                <div class="stat-item"><span class="stat-val">Stratovolcano</span><span class="stat-lbl">Tipe</span></div>
+                <div class="stat-sep"></div>
+                <div class="stat-item"><span class="stat-val">Aktif</span><span class="stat-lbl">Status</span></div>
+                <div class="stat-sep"></div>
+                <div class="stat-item"><span class="stat-val">3 Jalur</span><span class="stat-lbl">Pendakian</span></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ======= TAB NAVIGATION ======= -->
+    <div class="tab-nav">
+        <button class="tab-btn active"  onclick="openTab('overview', this)">Overview</button>
+        <button class="tab-btn"         onclick="openTab('jalur', this)">Jalur</button>
+        <button class="tab-btn"         onclick="openTab('peta', this)">Peta</button>
+        <button class="tab-btn"         onclick="openTab('informasi', this)">Informasi</button>
+        <button class="tab-btn"         onclick="openTab('logistik', this)">Logistik</button>
+        <button class="tab-btn"         onclick="openTab('cuaca', this)">Cuaca</button>
+        <button class="tab-btn"         onclick="openTab('aktivitas', this)">Aktivitas</button>
+    </div>
+
+
+    <!-- ======= TAB CONTENT ======= -->
+    <div class="tab-wrapper">
+
+        <!-- ===== OVERVIEW ===== -->
+        <div id="overview" class="tab-content active">
+
+            <div class="card">
+                <div class="card-title">Tentang</div>
+                <p style="font-size:14px; color:#4a4a3f; line-height:1.8;">
+                    Gunung Rinjani adalah gunung berapi aktif tertinggi kedua di Indonesia dengan ketinggian 3.726 mdpl.
+                    Terletak di Pulau Lombok, Nusa Tenggara Barat, gunung ini menjadi salah satu destinasi pendakian
+                    paling ikonik di Asia Tenggara. Di kawah puncaknya terdapat Danau Segara Anak yang indah
+                    pada ketinggian 2.008 mdpl.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Info Penting</div>
+                <div class="tip-list">
+                    <div class="tip">✅ Wajib menggunakan porter resmi dari pintu masuk</div>
+                    <div class="tip">✅ Bawa sleeping bag tebal, suhu puncak bisa di bawah 0°C</div>
+                    <div class="tip">✅ Kuota pendaki dibatasi per hari, pesan jauh-jauh hari</div>
+                    <div class="tip">⚠️ Tidak disarankan untuk pendaki pemula tanpa pengalaman</div>
+                    <div class="tip">⚠️ Jalur ditutup saat cuaca ekstrem atau aktivitas vulkanik meningkat</div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ===== JALUR ===== -->
+        <div id="jalur" class="tab-content">
+
+            <div class="card">
+                <div class="jalur-header" onclick="toggleJalur('j1', this)">
+                    <div class="jalur-name">Via Sembalun</div>
+                    <div class="jalur-right">
+                        <span class="tag tag-orange">Menengah</span>
+                        <span class="tag tag-blue">2H 1M</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                </div>
+                <div class="jalur-stats">
+                    <div class="jalur-stat"><div class="val">16 km</div><div class="lbl">Jarak</div></div>
+                    <div class="jalur-stat"><div class="val">2.000 m</div><div class="lbl">Elevasi</div></div>
+                    <div class="jalur-stat"><div class="val">2–3 Hari</div><div class="lbl">Estimasi</div></div>
+                    <div class="jalur-stat"><div class="val">Sembalun</div><div class="lbl">Pintu Masuk</div></div>
+                </div>
+                <div id="j1" class="jalur-detail">
+                    <p>Jalur paling populer menuju puncak Rinjani. Medan terbuka dengan sabana luas dan pemandangan indah sepanjang jalur.</p>
+                    <a href="#" class="btn-bc">Lihat Basecamp Sembalun →</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="jalur-header" onclick="toggleJalur('j2', this)">
+                    <div class="jalur-name">Via Senaru</div>
+                    <div class="jalur-right">
+                        <span class="tag tag-red">Sulit</span>
+                        <span class="tag tag-blue">3H 2M</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                </div>
+                <div class="jalur-stats">
+                    <div class="jalur-stat"><div class="val">22 km</div><div class="lbl">Jarak</div></div>
+                    <div class="jalur-stat"><div class="val">2.500 m</div><div class="lbl">Elevasi</div></div>
+                    <div class="jalur-stat"><div class="val">3–4 Hari</div><div class="lbl">Estimasi</div></div>
+                    <div class="jalur-stat"><div class="val">Senaru</div><div class="lbl">Pintu Masuk</div></div>
+                </div>
+                <div id="j2" class="jalur-detail">
+                    <p>Jalur klasik melewati hutan hujan tropis yang lebat. Populer untuk pendakian loop bersama jalur Sembalun.</p>
+                    <a href="#" class="btn-bc">Lihat Basecamp Senaru →</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="jalur-header" onclick="toggleJalur('j3', this)">
+                    <div class="jalur-name">Via Torean</div>
+                    <div class="jalur-right">
+                        <span class="tag tag-red">Sulit</span>
+                        <span class="tag tag-blue">2H 1M</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                </div>
+                <div class="jalur-stats">
+                    <div class="jalur-stat"><div class="val">18 km</div><div class="lbl">Jarak</div></div>
+                    <div class="jalur-stat"><div class="val">2.200 m</div><div class="lbl">Elevasi</div></div>
+                    <div class="jalur-stat"><div class="val">2–3 Hari</div><div class="lbl">Estimasi</div></div>
+                    <div class="jalur-stat"><div class="val">Torean</div><div class="lbl">Pintu Masuk</div></div>
+                </div>
+                <div id="j3" class="jalur-detail">
+                    <p>Jalur terpendek namun paling menantang. Melewati air terjun dan pemandian air panas alami.</p>
+                    <a href="#" class="btn-bc">Lihat Basecamp Torean →</a>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ===== PETA ===== -->
+        <div id="peta" class="tab-content">
+
+            <!-- Ganti div ini dengan Leaflet / Google Maps embed -->
+            <div class="map-box">
+                <div class="map-icon">🗺️</div>
+                <p>Peta Interaktif Gunung Rinjani</p>
+                <small>Koordinat: 8°24'S, 116°28'E</small>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Unduhan</div>
+                <div class="btn-row">
+                    <button class="btn-outline">📥 Unduh GPX</button>
+                    <button class="btn-outline">🗺️ Peta Offline</button>
+                    <!-- Contoh tombol disabled jika file tidak tersedia -->
+                    <button class="btn-outline disabled" disabled>📡 KMZ (Belum Tersedia)</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Koordinat Penting</div>
+                <div class="row"><span class="lbl">Puncak Rinjani</span><span class="val">8°24'S, 116°28'E</span></div>
+                <div class="row"><span class="lbl">Danau Segara Anak</span><span class="val">8°25'S, 116°24'E</span></div>
+                <div class="row"><span class="lbl">Pintu Masuk Sembalun</span><span class="val">8°21'S, 116°31'E</span></div>
+                <div class="row"><span class="lbl">Pintu Masuk Senaru</span><span class="val">8°19'S, 116°24'E</span></div>
+            </div>
+
+        </div>
+
+
+        <!-- ===== INFORMASI ===== -->
+        <div id="informasi" class="tab-content">
+
+            <div class="two-col">
+                <div class="card">
+                    <div class="card-title">💰 Biaya Masuk</div>
+                    <div class="row"><span class="lbl">WNI Weekday</span><span class="val">Rp 10.000</span></div>
+                    <div class="row"><span class="lbl">WNI Weekend</span><span class="val">Rp 15.000</span></div>
+                    <div class="row"><span class="lbl">WNA Weekday</span><span class="val">Rp 150.000</span></div>
+                    <div class="row"><span class="lbl">WNA Weekend</span><span class="val">Rp 225.000</span></div>
+                    <div class="row"><span class="lbl">Porter / hari</span><span class="val">Rp 250.000</span></div>
+                </div>
+                <div class="card">
+                    <div class="card-title">👥 Kuota Harian</div>
+                    <div class="row"><span class="lbl">Via Sembalun</span><span class="val">150 orang</span></div>
+                    <div class="row"><span class="lbl">Via Senaru</span><span class="val">100 orang</span></div>
+                    <div class="row"><span class="lbl">Via Torean</span><span class="val">50 orang</span></div>
+                    <div class="row"><span class="lbl">Sistem Booking</span><span class="val">Online (H-30)</span></div>
+                    <div class="row"><span class="lbl">Status</span><span class="val" style="color:#1a2e1a;">✅ Dibuka</span></div>
+                </div>
+            </div>
+            
+            
+
+
+            <div class="card">
+                <div class="card-title">📋 Peraturan</div>
+                <div class="regulasi-item">🪪 Wajib membawa KTP/identitas asli saat mendaftar di pos masuk</div>
+                <div class="regulasi-item">🧑‍🤝‍🧑 Minimal 2 orang per rombongan, dilarang mendaki solo</div>
+                <div class="regulasi-item">🚯 Semua sampah wajib dibawa turun, dilarang dibuang di jalur</div>
+                <div class="regulasi-item">🔥 Dilarang membuat api unggun di luar area yang ditentukan</div>
+                <div class="regulasi-item">📵 Sinyal terbatas di atas 2.500 mdpl, siapkan komunikasi darurat</div>
+            </div>
+        </div>
+
+
+        <!-- ===== LOGISTIK ===== -->
+        <div id="logistik" class="tab-content">
+
+            <div class="two-col">
+                <div class="card">
+                    <div class="card-title">🎒 Perlengkapan Wajib</div>
+                    <div class="gear-list">
+                        <div class="gear-item"><div class="check">✓</div>Sleeping bag (suhu -5°C)</div>
+                        <div class="gear-item"><div class="check">✓</div>Tenda dome + pasak ekstra</div>
+                        <div class="gear-item"><div class="check">✓</div>Jaket gunung & rain cover</div>
+                        <div class="gear-item"><div class="check">✓</div>Sepatu hiking anti-slip</div>
+                        <div class="gear-item"><div class="check">✓</div>Headlamp + baterai cadangan</div>
+                        <div class="gear-item"><div class="check">✓</div>Trekking pole</div>
+                        <div class="gear-item"><div class="check">✓</div>P3K lengkap</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">🍱 Logistik Makanan</div>
+                    <div class="gear-list">
+                        <div class="gear-item"><div class="check">✓</div>Nasi / mie instan</div>
+                        <div class="gear-item"><div class="check">✓</div>Coklat & snack energi</div>
+                        <div class="gear-item"><div class="check">✓</div>Air minimal 3L per hari</div>
+                        <div class="gear-item"><div class="check">✓</div>Tablet purifikasi air</div>
+                        <div class="gear-item"><div class="check">✓</div>Kompor portable + gas</div>
+                        <div class="gear-item"><div class="check">✓</div>Panci & peralatan makan</div>
+                        <div class="gear-item"><div class="check">✓</div>Kantong sampah plastik</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🌡️ Estimasi Suhu Puncak per Bulan</div>
+                <div class="suhu-grid">
+                    <div class="suhu-box"><div class="bln">Jan</div><div class="tmp dingin">2°C</div></div>
+                    <div class="suhu-box"><div class="bln">Feb</div><div class="tmp dingin">2°C</div></div>
+                    <div class="suhu-box"><div class="bln">Mar</div><div class="tmp tutup">Tutup</div></div>
+                    <div class="suhu-box"><div class="bln">Apr</div><div class="tmp normal">6°C</div></div>
+                    <div class="suhu-box"><div class="bln">Mei</div><div class="tmp normal">8°C</div></div>
+                    <div class="suhu-box"><div class="bln">Jun</div><div class="tmp normal">10°C</div></div>
+                    <div class="suhu-box"><div class="bln">Jul</div><div class="tmp normal">10°C</div></div>
+                    <div class="suhu-box"><div class="bln">Ags</div><div class="tmp normal">9°C</div></div>
+                    <div class="suhu-box"><div class="bln">Sep</div><div class="tmp normal">8°C</div></div>
+                    <div class="suhu-box"><div class="bln">Okt</div><div class="tmp normal">7°C</div></div>
+                    <div class="suhu-box"><div class="bln">Nov</div><div class="tmp dingin">4°C</div></div>
+                    <div class="suhu-box"><div class="bln">Des</div><div class="tmp dingin">2°C</div></div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ===== CUACA ===== -->
+        <div id="cuaca" class="tab-content">
+
+            <!-- Banner sumber data -->
+            <div class="cuaca-banner">
+                🔄 Data cuaca real-time akan terhubung via API (OpenWeatherMap / BMKG)
+            </div>
+
+            <!-- Cuaca utama hari ini -->
+            <div class="card">
+                <div class="card-title">Cuaca Hari Ini — Puncak Rinjani</div>
+                <div class="cuaca-main">
+                    <div class="cuaca-suhu">14°</div>
+                    <div>
+                        <div class="cuaca-desc">⛅ Berawan Sebagian</div>
+                        <div class="cuaca-lokasi">3.726 mdpl • Diperbarui 07.00 WITA</div>
+                    </div>
+                </div>
+                <div class="cuaca-grid">
+                    <div class="cuaca-item"><div class="icon">💧</div><div class="val">72%</div><div class="lbl">Kelembaban</div></div>
+                    <div class="cuaca-item"><div class="icon">💨</div><div class="val">18 km/h</div><div class="lbl">Angin</div></div>
+                    <div class="cuaca-item"><div class="icon">👁️</div><div class="val">8 km</div><div class="lbl">Jarak Pandang</div></div>
+                    <div class="cuaca-item"><div class="icon">🌧️</div><div class="val">20%</div><div class="lbl">Hujan</div></div>
+                </div>
+            </div>
+
+            <!-- Prakiraan 5 hari -->
+            <div class="card">
+                <div class="card-title">Prakiraan 5 Hari</div>
+                <div class="forecast-row">
+                    <div class="forecast-item"><div class="hari">Sen</div><div class="ficon">⛅</div><div class="ftmp">14°</div></div>
+                    <div class="forecast-item"><div class="hari">Sel</div><div class="ficon">🌤️</div><div class="ftmp">16°</div></div>
+                    <div class="forecast-item"><div class="hari">Rab</div><div class="ficon">🌧️</div><div class="ftmp">11°</div></div>
+                    <div class="forecast-item"><div class="hari">Kam</div><div class="ficon">⛈️</div><div class="ftmp">9°</div></div>
+                    <div class="forecast-item"><div class="hari">Jum</div><div class="ficon">🌤️</div><div class="ftmp">15°</div></div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ===== AKTIVITAS PENDAKIAN ===== -->
+        <div id="aktivitas" class="tab-content">
+
+            <!-- Contoh log yang sudah ada -->
+            <div class="log-card">
+                <div class="log-avatar">AR</div>
+                <div class="log-body">
+                    <div class="log-header">
+                        <span class="log-name">Andi Rizky</span>
+                        <span class="log-date">12 Jan 2025</span>
+                    </div>
+                    <div class="log-jalur">📍 Via Sembalun &nbsp;•&nbsp; 3 hari 2 malam</div>
+                    <div class="log-text">Pendakian luar biasa! Cuaca cerah dari hari pertama, bisa lihat bintang dengan jelas dari Plawangan. Summit attack jam 02.00, sampai puncak tepat sunrise. Sangat direkomendasikan!</div>
+                    <div class="log-tags">
+                        <span class="tag tag-green">Jalur Bagus</span>
+                        <span class="tag tag-blue">Cuaca Cerah</span>
+                    </div>
+                    <div class="stars" style="margin-top:8px;">★★★★★</div>
+                </div>
+            </div>
+
+            <div class="log-card">
+                <div class="log-avatar">SF</div>
+                <div class="log-body">
+                    <div class="log-header">
+                        <span class="log-name">Sari Fitria</span>
+                        <span class="log-date">3 Des 2024</span>
+                    </div>
+                    <div class="log-jalur">📍 Via Senaru &nbsp;•&nbsp; 4 hari 3 malam</div>
+                    <div class="log-text">Jalur cukup berat di musim hujan, beberapa titik licin. Tapi pemandangan hutan tropisnya sangat memukau. Danau Segara Anak lagi bagus banget, airnya jernih!</div>
+                    <div class="log-tags">
+                        <span class="tag tag-orange">Jalur Licin</span>
+                        <span class="tag tag-blue">Pemandangan Indah</span>
+                    </div>
+                    <div class="stars" style="margin-top:8px;">★★★★☆</div>
+                </div>
+            </div>
+
+            <!-- Tombol tambah + form logbook -->
+            <div class="logbook-form">
+
+                <div class="form-title">📓 Catat Pendakianmu</div>
+                <div class="form-subtitle">Bagikan pengalamanmu untuk membantu pendaki lain</div>
+
+                <!-- Step indicator -->
+                <div class="steps">
+                    <div>
+                        <div class="step-dot active" id="dot1">1</div>
+                    </div>
+                    <div class="step-line" id="line1"></div>
+                    <div>
+                        <div class="step-dot" id="dot2">2</div>
+                    </div>
+                    <div class="step-line" id="line2"></div>
+                    <div>
+                        <div class="step-dot" id="dot3">3</div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Info Perjalanan -->
+                <div id="step1" class="step-content active">
+                    <div class="field-row">
+                        <div class="field">
+                            <label>Tanggal Berangkat</label>
+                            <input type="date">
+                        </div>
+                        <div class="field">
+                            <label>Tanggal Kembali</label>
+                            <input type="date">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Jalur yang Dipakai</label>
+                        <select>
+                            <option>Via Sembalun</option>
+                            <option>Via Senaru</option>
+                            <option>Via Torean</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Jumlah Pendaki</label>
+                        <input type="number" placeholder="Contoh: 4 orang" min="1">
+                    </div>
+                    <div class="form-nav">
+                        <span></span>
+                        <button class="btn-next" onclick="nextStep(1)">Lanjut →</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Cerita & Kondisi -->
+                <div id="step2" class="step-content">
+                    <div class="field">
+                        <label>Kondisi Jalur</label>
+                        <div class="kondisi-row">
+                            <button class="kondisi-btn" onclick="pilihKondisi(this)">😊 Bagus</button>
+                            <button class="kondisi-btn" onclick="pilihKondisi(this)">😐 Sedang</button>
+                            <button class="kondisi-btn" onclick="pilihKondisi(this)">😰 Berat</button>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Cuaca Saat Pendakian</label>
+                        <div class="kondisi-row">
+                            <button class="kondisi-btn" onclick="pilihKondisi(this)">☀️ Cerah</button>
+                            <button class="kondisi-btn" onclick="pilihKondisi(this)">⛅ Berawan</button>
+                            <button class="kondisi-btn" onclick="pilihKondisi(this)">🌧️ Hujan</button>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Ceritakan Pengalamanmu</label>
+                        <textarea placeholder="Bagikan kondisi jalur, pemandangan, atau tips untuk pendaki berikutnya..."></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Rating</label>
+                        <div class="star-rating" id="starRating">
+                            <span onclick="setRating(1)">★</span>
+                            <span onclick="setRating(2)">★</span>
+                            <span onclick="setRating(3)">★</span>
+                            <span onclick="setRating(4)">★</span>
+                            <span onclick="setRating(5)">★</span>
+                        </div>
+                    </div>
+                    <div class="form-nav">
+                        <button class="btn-back" onclick="prevStep(2)">← Kembali</button>
+                        <button class="btn-next" onclick="nextStep(2)">Lanjut →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Foto -->
+                <div id="step3" class="step-content">
+                    <div class="field">
+                        <label>Foto Perjalanan (opsional)</label>
+                        <div class="upload-box" onclick="document.getElementById('fileInput').click()">
+                            <div class="upload-icon">📷</div>
+                            <p>Klik untuk upload foto</p>
+                            <small>JPG, PNG • Maks 5MB</small>
+                        </div>
+                        <input type="file" id="fileInput" accept="image/*" style="display:none">
+                    </div>
+                    <div class="form-nav">
+                        <button class="btn-back" onclick="prevStep(3)">← Kembali</button>
+                        <button class="btn-next" onclick="submitLog()">✓ Simpan Catatan</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div><!-- end tab-wrapper -->
+
+
+    <!-- ======= JAVASCRIPT ======= -->
+    <script>
+
+        /* ---- Pindah tab ---- */
+        function openTab(id, btn) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        /* ---- Expand / collapse jalur ---- */
+        function toggleJalur(id, header) {
+            const detail = document.getElementById(id);
+            const arrow  = header.querySelector('.arrow');
+            const isOpen = detail.style.display === 'block';
+            detail.style.display = isOpen ? 'none' : 'block';
+            arrow.classList.toggle('open', !isOpen);
+        }
+
+        /* ---- Form: step wizard ---- */
+        function nextStep(current) {
+            document.getElementById('step' + current).classList.remove('active');
+            document.getElementById('step' + (current + 1)).classList.add('active');
+            document.getElementById('dot' + current).classList.replace('active', 'done');
+            if (current < 3) document.getElementById('line' + current).classList.add('done');
+            document.getElementById('dot' + (current + 1)).classList.add('active');
+        }
+
+        function prevStep(current) {
+            document.getElementById('step' + current).classList.remove('active');
+            document.getElementById('step' + (current - 1)).classList.add('active');
+            document.getElementById('dot' + current).classList.remove('active');
+            document.getElementById('dot' + (current - 1)).classList.replace('done', 'active');
+            if (current > 1) document.getElementById('line' + (current - 1)).classList.remove('done');
+        }
+
+        /* ---- Pilih kondisi jalur / cuaca ---- */
+        function pilihKondisi(btn) {
+            // Hanya toggle dalam grup yang sama (parent .kondisi-row)
+            const siblings = btn.parentElement.querySelectorAll('.kondisi-btn');
+            siblings.forEach(el => el.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+
+        /* ---- Rating bintang ---- */
+        let currentRating = 0;
+
+        function setRating(val) {
+            currentRating = val;
+            const stars = document.querySelectorAll('#starRating span');
+            stars.forEach((s, i) => s.classList.toggle('active', i < val));
+        }
+
+        /* ---- Submit form ---- */
+        function submitLog() {
+            alert('Catatan pendakian berhasil disimpan! 🎉');
+        }
+        
+
+const gunung = JSON.parse(localStorage.getItem("gunung"));
+
+if (gunung) {
+    document.querySelector(".gunung-name").innerText =
+        "Gunung " + gunung.nama;
+
+    document.querySelector(".stat-val").innerText =
+        gunung.tinggi.toLocaleString("id-ID");
+
+    document.title =
+        "Gunung " + gunung.nama + " — pendaki.id";
+
+    const img = document.querySelector(".hero-img");
+    if (img) img.src = gunung.foto;
+}
+
+
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'inter', sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* NAVBAR */
+.navbar {
+    background: white;
+    padding: 15px 40px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: bold;
+    color: #1b5e20;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #333;
+}
+
+/* HEADER */
+.header {
+    margin-top: 70px;
+    text-align: center;
+    padding: 30px;
+}
+
+.header h1 {
+    margin-bottom: 15px;
+    color: #1b5e20;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.search-box input {
+    padding: 8px;
+    width: 200px;
+}
+
+.search-box button {
+    padding: 8px 14px;
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* CONTENT */
+.container {
+    padding: 30px;
+}
+
+.pulau-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card button {
+    margin-top: 10px;
+    padding: 6px 12px;
+}
+
+/* GUNUNG GRID */
+.gunung-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+}
+
+.gunung-card {
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.gunung-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+.gunung-card h4 {
+    margin: 8px 0 4px;
+}
+
+.hidden {
+    display: none;
+}
+
+.back-btn {
+    margin-bottom: 15px;
+    padding: 6px 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .gunung-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .gunung-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

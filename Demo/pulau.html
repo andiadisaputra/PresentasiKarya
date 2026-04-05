@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eksplorasi Pulau & Gunung Indonesia</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary:#0f172a;
+    --accent:#0ea5e9;
+    --bg:#f1f5f9;
+    --card:#ffffff;
+    --text:#1e293b;
+    --muted:#64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'inter', sans-serif;
+}
+html{
+    scrollbar-width: none;
+}
+body {
+    background:var(--bg);
+    color:var(--text);
+}
+.navbar {
+    background: white;
+    padding: 15px 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #1b5e20; /* hijau gunung */
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-menu li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-menu li a:hover {
+    color: #1b5e20;
+}
+
+.login-btn {
+    padding: 8px 18px;
+    background: #1b5e20;
+    color: white !important;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #2e7d32;
+}
+
+/* Hamburger */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #333;
+    margin: 4px 0;
+}
+.header-simple {
+    margin-top: 60px; /* supaya tidak ketutup navbar */
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.header-simple h1 {
+    font-size: 26px;
+    margin-bottom: 20px;
+    color: green;
+}
+
+.header-simple .search-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.header-simple input {
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    width: 220px;
+}
+
+.header-simple button {
+    padding: 10px 18px;
+    border-radius: 6px;
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.header-simple button:hover {
+    background: #0284c7;
+}
+.search-box {
+    display:flex;
+    gap:10px;
+}
+
+input {
+    padding:8px 12px;
+    border-radius:8px;
+    border:1px solid #ddd;
+    outline:none;
+}
+
+button {
+    padding:8px 14px;
+    border:none;
+    border-radius:8px;
+    background:var(--accent);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    background:#0284c7;
+}
+
+.container {
+    padding:40px;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card {
+    background:var(--card);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+    transition:0.3s;
+}
+
+.card:hover {
+    transform:translateY(-6px);
+}
+
+.card img {
+    width:100%;
+    height:160px;
+    object-fit:cover;
+}
+
+.card-content {
+    padding:18px;
+}
+
+.card h3 {
+    font-size:18px;
+    margin-bottom:6px;
+}
+
+.card p {
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+.hidden {
+    display:none;
+}
+
+.detail-section {
+    animation:fade 0.4s ease-in-out;
+}
+
+@keyframes fade {
+    from {opacity:0; transform:translateY(10px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+.badge {
+    display:inline-block;
+    background:#e0f2fe;
+    color:#0369a1;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:12px;
+    margin-bottom:10px;
+}
+
+.gunung-card {
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.04);
+    margin-bottom:15px;
+}
+
+.top-mountain {
+    border-left:5px solid var(--accent);
+}
+
+.back-btn {
+    margin-bottom:20px;
+    background:#64748b;
+}
+
+.back-btn:hover {
+    background:#475569;
+}
+
+.gunung-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+}
+
+.gunung-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.gunung-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+.gunung-card h4 {
+    margin: 8px 0 4px;
+}
+
+.gunung-card p {
+    font-size: 13px;
+    color: #555;
+}
+
+.gunung-card small {
+    display: block;
+    margin-bottom: 10px;
+    color: #777;
+}
+
+/* RESPONSIVE (HP) */
+@media (max-width: 900px) {
+    .gunung-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .gunung-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            
+            <!-- Logo / Brand -->
+            <div class="logo">
+                <a href="#">pendaki.id</a>
+            </div>
+
+            <!-- Menu -->
+            <ul class="nav-menu">
+                <li><a href="andi.html">Home</a></li>
+                <li><a href="gunung.html">Gunung</a></li>
+                <li><a href="#">Pulau</a></li>
+                <li><a href="#">Peta</a></li>
+                <li><a href="#">Tentang</a></li>
+                <li><a href="#" class="login-btn">Login</a></li>
+            </ul>
+            <!-- Hamburger -->
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+<header class="header-simple">
+    <h1>Eksplorasi Pulau & Gunung Indonesia</h1>
+    <div class="search-box">
+        <input type="text" id="searchPulau" placeholder="Cari Pulau...">
+        <button onclick="searchPulau()">Search</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- LIST PULAU -->
+    <div id="pulauSection">
+        <div class="grid" id="pulauGrid"></div>
+    </div>
+
+    <!-- DETAIL GUNUNG -->
+    <div id="detailSection" class="hidden detail-section">
+        <button class="back-btn" onclick="backToPulau()">← Kembali</button>
+
+        <h2 id="detailTitle"></h2>
+        <p id="topMountain"></p>
+
+        <br>
+        <div class="search-box">
+            <input type="text" id="searchGunung" placeholder="Cari Nama Gunung...">
+            <input type="number" id="filterTinggi" placeholder="Min Ketinggian (mdpl)">
+            <button onclick="filterGunung()">Filter</button>
+        </div>
+
+        <br>
+        <div id="gunungList"></div>
+    </div>
+    <!-- DETAIL SATU GUNUNG -->
+<div id="gunungDetailSection" class="hidden">
+    <button class="back-btn" onclick="backToGunung()">← Kembali ke Daftar Gunung</button>
+
+    <h2 id="gunungNama"></h2>
+    <p id="gunungTinggi"></p>
+</div>
+
+</div>
+
+<script>
+const dataPulau = [
+    {
+        nama:"Sumatra",
+        gambar:"https://source.unsplash.com/400x300/?sumatra",
+        gunung:[
+            {nama:"Kerinci", tinggi:3805},
+            {nama:"Sinabung", tinggi:2460},
+            {nama:"Leuser", tinggi:3466}
+        ]
+    },
+    {
+        nama:"Jawa",
+        gambar:"https://source.unsplash.com/400x300/?java,indonesia",
+        gunung:[
+            {nama:"Semeru", tinggi:3676},
+            {nama:"Merapi", tinggi:2930},
+            {nama:"Slamet", tinggi:3428}
+        ]
+    },
+    {
+        nama:"Bali",
+        gambar:"https://source.unsplash.com/400x300/?bali,island",
+        gunung:[
+            {nama:"Agung", tinggi:3142},
+            {nama:"Batur", tinggi:1717}
+        ]
+    },
+    {
+        nama:"Kalimantan",
+        gambar:"https://source.unsplash.com/400x300/?kalimantan",
+        gunung:[
+            {nama:"Bukit Raya", tinggi:2278}
+        ]
+    },
+    {
+        nama:"Sulawesi",
+        gambar:"https://source.unsplash.com/400x300/?sulawesi",
+        gunung:[
+            {nama:"Rantemario", tinggi:3478},
+            {nama:"Lokonu", tinggi:1580}
+        ]
+    },
+    {
+        nama:"Papua",
+        gambar:"https://source.unsplash.com/400x300/?papua,mountain",
+        gunung:[
+            {nama:"Puncak Jaya", tinggi:4884},
+            {nama:"Trikora", tinggi:4730}
+        ]
+    },
+    { nama: "Lombok",
+        gambar: "Rinjani.jpeg",
+        gunung: [
+            {
+                nama: "Rinjani",
+                tinggi: 3726,
+                provinsi: "Nusa Tenggara Barat",
+                foto: "Rinjani.jpeg"
+            }
+        ]},
+    { nama:"Flores", gambar:"https://source.unsplash.com/400x300/?flores,island", gunung:[{nama:"Inerie", tinggi:2245}]},
+    { nama:"Seram", gambar:"https://source.unsplash.com/400x300/?seram,island", gunung:[{nama:"Binaiya", tinggi:3027}]},
+    { nama:"Timor", gambar:"https://source.unsplash.com/400x300/?timor,island", gunung:[{nama:"Mutis", tinggi:2427}]},
+    { nama:"Halmahera", gambar:"https://source.unsplash.com/400x300/?halmahera", gunung:[{nama:"Dukono", tinggi:1335}]},
+    { nama:"Sumbawa", gambar:"https://source.unsplash.com/400x300/?sumbawa", gunung:[{nama:"Tambora", tinggi:2850}]}
+];
+
+let currentGunung = [];
+
+function renderPulau(list) {
+    const grid = document.getElementById("pulauGrid");
+    grid.innerHTML = "";
+
+    list.forEach(p => {
+        grid.innerHTML += `
+            <div class="card">
+                <img src="${p.gambar}">
+                <div class="card-content">
+                    <h3>${p.nama}</h3>
+                    <p>Jumlah Gunung: ${p.gunung.length}</p>
+                    <button onclick="lihatGunung('${p.nama}')">Lihat Gunung</button>
+                </div>
+            </div>
+        `;
+    });
+}
+
+function searchPulau() {
+    const keyword = document.getElementById("searchPulau").value.toLowerCase();
+    const filtered = dataPulau.filter(p => p.nama.toLowerCase().includes(keyword));
+    renderPulau(filtered);
+}
+
+function lihatGunung(namaPulau) {
+    const pulau = dataPulau.find(p => p.nama === namaPulau);
+    currentGunung = pulau.gunung;
+
+    document.getElementById("pulauSection").classList.add("hidden");
+    document.getElementById("detailSection").classList.remove("hidden");
+
+    document.getElementById("detailTitle").innerText = "Gunung di Pulau " + namaPulau;
+
+    const tertinggi = [...pulau.gunung].sort((a,b)=>b.tinggi-a.tinggi)[0];
+    document.getElementById("topMountain").innerHTML =
+        `<span class="badge">Gunung Tertinggi</span> ${tertinggi.nama} - ${tertinggi.tinggi} mdpl`;
+
+    renderGunung(currentGunung);
+}
+
+
+function renderGunung(list) {
+    const container = document.getElementById("gunungList");
+    container.className = "gunung-grid";
+    container.innerHTML = "";
+
+    list.forEach(g => {
+        container.innerHTML += `
+            <div class="gunung-card" onclick='bukaDetailGunung(${JSON.stringify(g)})'>
+                <img src="${g.foto}">
+                <h4>${g.nama}</h4>
+                <p>${g.provinsi}</p>
+                <small>${g.tinggi} mdpl</small>
+            </div>
+        `;
+    });
+}
+
+
+function filterGunung() {
+    const nama = document.getElementById("searchGunung").value.toLowerCase();
+    const tinggi = document.getElementById("filterTinggi").value;
+
+    let filtered = currentGunung.filter(g =>
+        g.nama.toLowerCase().includes(nama)
+    );
+
+    if (tinggi) {
+        filtered = filtered.filter(g => g.tinggi >= tinggi);
+    }
+
+    renderGunung(filtered);
+}
+
+function backToPulau() {
+    document.getElementById("pulauSection").classList.remove("hidden");
+    document.getElementById("detailSection").classList.add("hidden");
+}
+
+function bukaDetailGunung(data) {
+    localStorage.setItem("gunung", JSON.stringify(data));
+    window.location.href = "detail-gunung.html";
+}
+renderPulau(dataPulau);
+</script>
+
+</body>
+</html>
